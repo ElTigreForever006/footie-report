@@ -647,9 +647,31 @@ def curate(items, cfg, pinned):
         """Score, plus a bonus for each established desk beyond the first on the story."""
         return k["score"] + 1.5 * max(0, k.get("breadth", 1) - 1)
 
+    def pin_live(p):
+        """A hand-picked lead holds for a stated window, then the page goes back to
+        choosing for itself. Without this a pin set on Tuesday is still the lead on
+        Friday, and a stale headline is worse than an automatic one -- the whole point of
+        picking by hand is that somebody was paying attention that day. An unreadable
+        date reverts to automatic rather than sticking: a typo should cost one pick, not
+        leave a headline welded to the page."""
+        stamp = (p.get("expires") or "").strip()
+        if not stamp:
+            return True  # no window stated: an open-ended pin, set deliberately
+        try:
+            when = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        except ValueError:
+            print(f"pinned.json: cannot read expires {stamp!r} -- ignoring the pinned lead")
+            return False
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        if now >= when:
+            print(f"pinned.json: pinned lead lapsed at {stamp} -- back to automatic")
+            return False
+        return True
+
     # lead story
     lead_pin = pinned.get("lead") or {}
-    if lead_pin.get("title") and lead_pin.get("url"):
+    if lead_pin.get("title") and lead_pin.get("url") and pin_live(lead_pin):
         lead = {"title": lead_pin["title"], "url": lead_pin["url"], "image": None, "source": "", "hot": True}
     else:
         # no image preference: publishers' photos are not ours to display (see render()

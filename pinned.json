@@ -1,6 +1,6 @@
 {
-  "_help": "Your editorial control, Drudge-style. 'lead' overrides the giant red headline (leave title blank for automatic). 'top' adds hand-picked links above the lead. 'block' hides any headline containing one of these phrases. Edit this file on GitHub and the site rebuilds on the next run.",
-  "lead": { "title": "", "url": "", "image": "" },
+  "_help": "Your editorial control, Drudge-style. 'lead' overrides the big headline: write whatever 'title' you like over any story's 'url' -- the wording is yours, the link is theirs. 'expires' is when the pick lapses and the page goes back to choosing for itself (UTC, e.g. 2026-11-23T19:00:00Z); blank holds it indefinitely, and an unreadable date reverts to automatic. 'top' adds hand-picked links above the lead. 'block' hides any headline containing one of these phrases. Editing this file rebuilds the site in about a minute -- a push builds immediately, unlike the schedule.",
+  "lead": { "title": "", "url": "", "image": "", "expires": "" },
   "top": [
     { "title": "", "url": "", "hot": false }
   ],
